@@ -1,0 +1,1 @@
+{"name":"incidentiq-api","version":"1.0.0","type":"module","scripts":{"start":"node --env-file=.env index.js","test":"node --test"},"dependencies":{"express":"^4.21.2","mongoose":"^8.9.0","cors":"^2.8.5"}}

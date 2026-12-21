@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validate,deadline} from './validation.js';
+const valid={title:'Server down',description:'Unable to connect',category:'Server',severity:'Critical',status:'Open'};
+test('valid incident',()=>assert.equal(validate(valid).title,'Server down'));
+test('null body rejected',()=>assert.throws(()=>validate(null),{message:'Invalid request body'}));
+test('undefined body rejected',()=>assert.throws(()=>validate(undefined),{message:'Invalid request body'}));
+test('array body rejected',()=>assert.throws(()=>validate([]),{message:'Invalid request body'}));
+test('invalid primitive bodies rejected',()=>{for(const body of ['incident',42,true])assert.throws(()=>validate(body),{message:'Invalid request body'});});
+test('short title rejected',()=>assert.throws(()=>validate({...valid,title:'a'})));
+test('invalid severity rejected',()=>assert.throws(()=>validate({...valid,severity:'Extreme'})));
+test('resolution required',()=>assert.throws(()=>validate({...valid,status:'Resolved'})));
+test('valid resolution',()=>assert.equal(validate({...valid,status:'Resolved',solution:'Restarted service'}).status,'Resolved'));
+test('critical deadline two hours',()=>assert.equal(deadline(0,'Critical').getTime(),7200000));
